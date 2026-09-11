@@ -1,0 +1,389 @@
+<title>Magnesium Glycinate Launch Plan</title>
+<style>
+  :root{
+    --graphite:#181B1F;
+    --char:#21252B;
+    --char-2:#262B32;
+    --border:#2B2F36;
+    --bone:#F2F4F6;
+    --muted:#9AA0AA;
+    --muted-2:#6B7178;
+    --orange:#F67A1C;
+    --blue:#1273C8;
+    --critical:#E5484D;
+    --critical-bg:#3A2023;
+    --warn:#E6B450;
+    --warn-bg:#3A3120;
+    --good:#3DD68C;
+    --good-bg:#173229;
+
+    --font-display:"Gabarito","Greycliff CF",system-ui,sans-serif;
+    --font-body:"Figtree","Sofia Pro",-apple-system,"Helvetica Neue",sans-serif;
+    --font-mono:"IBM Plex Mono",ui-monospace,"SF Mono",monospace;
+  }
+
+  *{box-sizing:border-box;}
+  body{
+    background:var(--graphite);
+    color:var(--bone);
+    font-family:var(--font-body);
+    margin:0;
+    padding-block:0 48px;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:980px;margin:0 auto;padding:0 20px;}
+
+  h1,h2,h3,h4{font-family:var(--font-display);font-weight:800;margin:0;text-wrap:balance;color:var(--bone);}
+  p{line-height:1.55;color:var(--bone);margin:0;}
+
+  .eyebrow{font-family:var(--font-mono);font-size:11.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--blue);}
+  .eyebrow.orange{color:var(--orange);}
+  .eyebrow.muted{color:var(--muted-2);}
+
+  /* header */
+  header.top{border-bottom:1px solid var(--border);padding-block:26px 0;}
+  .brandbar{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:22px;}
+  .brandbar svg{height:18px;width:auto;display:block;}
+  .trust-badge{display:inline-flex;align-items:center;gap:9px;background:var(--char);border:1px solid var(--border);border-radius:999px;padding:7px 16px;font-size:12.5px;color:var(--bone);}
+  .trust-dot{width:7px;height:7px;border-radius:50%;background:var(--blue);flex:none;}
+
+  .hero{padding-block:0 22px;}
+  .hero h1{font-size:clamp(24px,3.6vw,36px);line-height:1.1;margin-top:8px;}
+  .hero .sub{font-size:15.5px;color:var(--muted);max-width:66ch;margin-top:10px;}
+  .hero .meta{font-size:12px;color:var(--muted-2);margin-top:12px;font-family:var(--font-mono);}
+
+  .record-line{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-top:1px solid var(--border);margin-top:22px;}
+  .record-line .stat{padding:16px 18px;border-right:1px solid var(--border);}
+  .record-line .stat:last-child{border-right:none;}
+  .record-line .stat .num{font-family:var(--font-display);font-weight:800;font-size:clamp(20px,2.6vw,28px);font-variant-numeric:tabular-nums;color:var(--bone);}
+  .record-line .stat:first-child .num{color:var(--orange);}
+  .record-line .stat .label{font-family:var(--font-mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted-2);margin-top:5px;}
+  @media (max-width:640px){.record-line{grid-template-columns:repeat(2,1fr);}.record-line .stat:nth-child(2){border-right:none;}}
+
+  section{padding-block:32px 0;}
+  section .section-head{margin-bottom:16px;}
+  section .section-head h2{font-size:clamp(18px,2.2vw,22px);}
+  section .section-head .sub{color:var(--muted);font-size:13.5px;margin-top:5px;}
+
+  .card{background:var(--char);border:1px solid var(--border);border-radius:16px;padding:20px;}
+
+  .statement-card{background:var(--char);border:1px solid var(--border);border-radius:16px;padding:22px 24px;}
+  .statement-card .prefix{font-family:var(--font-mono);font-size:11.5px;font-weight:600;letter-spacing:.12em;color:var(--orange);text-transform:uppercase;}
+  .statement-card .claim{font-family:var(--font-display);font-weight:800;font-size:clamp(17px,2vw,22px);color:var(--bone);margin-top:9px;line-height:1.25;}
+  .statement-card .support{margin-top:10px;color:var(--muted);font-size:14px;line-height:1.6;}
+
+  /* chart */
+  .chart-card{padding:18px 18px 12px;}
+  .chart-card h3{font-size:14.5px;font-weight:700;}
+  .chart-card .chart-sub{font-size:11.5px;color:var(--muted-2);margin-top:3px;font-family:var(--font-mono);}
+  .chart-scroll{overflow-x:auto;margin-top:10px;}
+  .chart-legend{display:flex;gap:18px;margin-top:8px;flex-wrap:wrap;}
+  .chart-legend .item{display:flex;align-items:center;gap:7px;font-size:12px;color:var(--muted);}
+  .chart-legend .swatch{width:12px;height:12px;border-radius:3px;flex:none;}
+  .tooltip{position:absolute;pointer-events:none;background:var(--graphite);border:1px solid var(--border);border-radius:10px;padding:9px 11px;font-size:11.5px;line-height:1.5;color:var(--bone);box-shadow:0 8px 24px rgba(0,0,0,.4);opacity:0;transition:opacity .1s;white-space:nowrap;z-index:5;}
+  .tooltip .t-date{font-family:var(--font-mono);color:var(--muted-2);font-size:10px;letter-spacing:.06em;text-transform:uppercase;margin-bottom:3px;}
+  .tooltip .t-row{display:flex;justify-content:space-between;gap:14px;}
+  .tooltip .t-row b{font-variant-numeric:tabular-nums;}
+
+  /* plan grid */
+  .plan-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;}
+  @media (max-width:700px){.plan-grid{grid-template-columns:1fr;}}
+  .plan-card{background:var(--char);border:1px solid var(--border);border-radius:16px;padding:18px 20px;}
+  .plan-card .plan-top{display:flex;align-items:center;justify-content:space-between;gap:10px;}
+  .plan-card h4{font-size:15px;}
+  .plan-card p{font-size:13.5px;color:var(--muted);margin-top:8px;line-height:1.55;}
+
+  .pill{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:3px 10px;font-family:var(--font-mono);font-size:10.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;flex:none;}
+  .pill.critical{background:var(--critical-bg);color:#FF9DA0;}
+  .pill.warn{background:var(--warn-bg);color:var(--warn);}
+  .pill.good{background:var(--good-bg);color:var(--good);}
+  .pill.neutral{background:var(--char-2);color:var(--muted);border:1px solid var(--border);}
+
+  .chip-row{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px;}
+  .chip{font-family:var(--font-mono);font-size:11.5px;background:var(--char-2);border:1px solid var(--border);color:var(--bone);padding:4px 10px;border-radius:8px;}
+  .chip.no{color:#FF9DA0;border-color:rgba(255,157,160,.3);background:rgba(0,0,0,.2);text-decoration:line-through;text-decoration-thickness:1px;}
+
+  /* keyword list */
+  .kw-grid{display:grid;grid-template-columns:1fr 1fr;column-gap:28px;}
+  @media (max-width:700px){.kw-grid{grid-template-columns:1fr;}}
+  .kw-row{display:flex;align-items:center;gap:12px;padding:9px 0;border-bottom:1px solid var(--border);}
+  .kw-row:nth-last-child(-n+2){border-bottom:none;}
+  @media (max-width:700px){.kw-row:nth-last-child(-n+2){border-bottom:1px solid var(--border);}.kw-row:last-child{border-bottom:none;}}
+  .kw-rank{font-family:var(--font-mono);font-size:12px;color:var(--orange);flex:none;width:20px;}
+  .kw-term{flex:1;font-size:13.5px;color:var(--bone);}
+
+  /* timeline */
+  .timeline{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;}
+  @media (max-width:700px){.timeline{grid-template-columns:1fr;}}
+  .tl-step{background:var(--char);border:1px solid var(--border);border-radius:14px;padding:16px;}
+  .tl-step .tl-num{font-family:var(--font-mono);font-size:10.5px;color:var(--orange);letter-spacing:.1em;}
+  .tl-step h4{font-size:14px;margin-top:5px;}
+  .tl-step p{font-size:12.5px;color:var(--muted);margin-top:6px;line-height:1.55;}
+
+  /* fields */
+  .ppc-tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;}
+  @media (max-width:700px){.ppc-tiles{grid-template-columns:repeat(2,1fr);}}
+  .ppc-tile{background:var(--char-2);border:1px solid var(--border);border-radius:14px;padding:16px 18px;}
+  .ppc-tile .num{font-family:var(--font-display);font-weight:800;font-size:22px;font-variant-numeric:tabular-nums;color:var(--orange);}
+  .ppc-tile .label{font-family:var(--font-mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted-2);margin-top:5px;}
+
+  .field-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;}
+  @media (max-width:700px){.field-grid{grid-template-columns:repeat(2,1fr);}}
+  .field label{display:block;font-family:var(--font-mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted-2);margin-bottom:6px;}
+  .field input{width:100%;background:var(--graphite);border:1px solid var(--border);border-radius:10px;padding:10px 12px;color:var(--bone);font-family:var(--font-body);font-size:14px;font-variant-numeric:tabular-nums;}
+  .field input:focus{outline:2px solid var(--orange);outline-offset:1px;border-color:var(--orange);}
+  .save-row{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:14px;flex-wrap:wrap;}
+  .save-status{font-family:var(--font-mono);font-size:11.5px;color:var(--good);opacity:0;transition:opacity .25s;}
+  .save-status.show{opacity:1;}
+  .btn-secondary{background:transparent;color:var(--bone);border:1.5px solid var(--bone);border-radius:999px;font-family:var(--font-body);font-weight:600;padding:8px 18px;font-size:12.5px;cursor:pointer;}
+  .btn-secondary:hover{background:rgba(242,244,246,.08);}
+
+  footer{border-top:1px solid var(--border);margin-top:40px;padding-top:22px;}
+  footer .fbar{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;}
+  footer .fclaim{font-family:var(--font-display);font-weight:700;font-size:13px;color:var(--muted);}
+  footer .fmeta{font-family:var(--font-mono);font-size:10.5px;color:var(--muted-2);letter-spacing:.04em;}
+
+  ::selection{background:var(--orange);color:var(--graphite);}
+</style>
+
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gabarito:wght@700;800&amp;family=Figtree:wght@400;500;600;700&amp;family=IBM+Plex+Mono:wght@500;600&amp;display=swap">
+
+<header class="top">
+  <div class="wrap">
+    <div class="brandbar">
+      <svg viewBox="0 0 8215.72 788.72" aria-label="For The Record"><g fill="#F2F4F6" transform="translate(0 0)"><path d="M162 244V401H441V244ZM213 0H51V681H489V524H152L213 595Z" transform="translate(-10.14 734.86) scale(1 -1)"/><path d="M18 340Q18 418 43.0 482.5Q68 547 114.5 594.5Q161 642 225.5 668.0Q290 694 367 694Q444 694 508.5 668.0Q573 642 620.0 594.5Q667 547 692.0 482.5Q717 418 717 340Q717 263 692.0 198.0Q667 133 620.0 85.5Q573 38 508.5 12.5Q444 -13 367 -13Q290 -13 225.5 12.5Q161 38 114.5 85.5Q68 133 43.0 198.0Q18 263 18 340ZM183 340Q183 280 206.5 236.5Q230 193 272.0 170.0Q314 147 367 147Q422 147 463.0 170.0Q504 193 528.0 237.0Q552 281 552 341Q552 401 528.0 444.0Q504 487 463.0 510.5Q422 534 367 534Q314 534 272.0 510.5Q230 487 206.5 443.5Q183 400 183 340Z" transform="translate(500.86 734.86) scale(1 -1)"/><path d="M51 0V681H303Q377 681 436.0 652.5Q495 624 530.0 569.5Q565 515 565 438Q565 360 530.0 306.0Q495 252 436.0 224.0Q377 196 303 196H176V352H294Q345 352 372.5 374.0Q400 396 400 438Q400 480 372.5 502.0Q345 524 294 524H175L213 559V0ZM395 0 255 275H432L572 0Z" transform="translate(1234.86 734.86) scale(1 -1)"/><path d="M207 0V614H370V0ZM9 524V681H570V524Z" transform="translate(2087.86 734.86) scale(1 -1)"/><path d="M457 0V681H620V0ZM51 0V681H213V0ZM156 255V412H513V255Z" transform="translate(2667.86 734.86) scale(1 -1)"/><path d="M155 264V418H437V264ZM152 527 213 595V80L147 155H491V0H51V681H491V527Z" transform="translate(3338.86 734.86) scale(1 -1)"/><path d="M51 0V681H303Q377 681 436.0 652.5Q495 624 530.0 569.5Q565 515 565 438Q565 360 530.0 306.0Q495 252 436.0 224.0Q377 196 303 196H176V352H294Q345 352 372.5 374.0Q400 396 400 438Q400 480 372.5 502.0Q345 524 294 524H175L213 559V0ZM395 0 255 275H432L572 0Z" transform="translate(4127.86 734.86) scale(1 -1)"/><path d="M155 264V418H437V264ZM152 527 213 595V80L147 155H491V0H51V681H491V527Z" transform="translate(4720.86 734.86) scale(1 -1)"/><path d="M365 -13Q258 -13 180.0 32.0Q102 77 60.0 156.5Q18 236 18 340Q18 418 43.0 482.5Q68 547 114.0 594.5Q160 642 224.0 667.5Q288 693 365 693Q485 693 564.0 639.5Q643 586 681 484L536 425Q507 481 466.0 508.5Q425 536 365 536Q312 536 271.0 512.0Q230 488 206.5 444.0Q183 400 183 340Q183 280 206.5 236.0Q230 192 271.0 168.5Q312 145 365 145Q425 145 466.0 172.0Q507 199 536 255L681 196Q643 94 564.0 40.5Q485 -13 365 -13Z" transform="translate(5249.86 734.86) scale(1 -1)"/><path d="M18 340Q18 418 43.0 482.5Q68 547 114.5 594.5Q161 642 225.5 668.0Q290 694 367 694Q444 694 508.5 668.0Q573 642 620.0 594.5Q667 547 692.0 482.5Q717 418 717 340Q717 263 692.0 198.0Q667 133 620.0 85.5Q573 38 508.5 12.5Q444 -13 367 -13Q290 -13 225.5 12.5Q161 38 114.5 85.5Q68 133 43.0 198.0Q18 263 18 340ZM183 340Q183 280 206.5 236.5Q230 193 272.0 170.0Q314 147 367 147Q422 147 463.0 170.0Q504 193 528.0 237.0Q552 281 552 341Q552 401 528.0 444.0Q504 487 463.0 510.5Q422 534 367 534Q314 534 272.0 510.5Q230 487 206.5 443.5Q183 400 183 340Z" transform="translate(5940.86 734.86) scale(1 -1)"/><path d="M51 0V681H303Q377 681 436.0 652.5Q495 624 530.0 569.5Q565 515 565 438Q565 360 530.0 306.0Q495 252 436.0 224.0Q377 196 303 196H176V352H294Q345 352 372.5 374.0Q400 396 400 438Q400 480 372.5 502.0Q345 524 294 524H175L213 559V0ZM395 0 255 275H432L572 0Z" transform="translate(6674.86 734.86) scale(1 -1)"/><path d="M51 0V681H294Q402 681 479.0 640.5Q556 600 597.0 524.0Q638 448 638 341Q638 233 596.5 157.0Q555 81 478.0 40.5Q401 0 293 0ZM213 90 146 157H282Q340 157 382.5 175.5Q425 194 448.5 235.0Q472 276 472 341Q472 405 449.0 445.5Q426 486 383.5 505.0Q341 524 283 524H139L213 569Z" transform="translate(7267.86 734.86) scale(1 -1)"/></g><g fill="#F67A1C" transform="translate(0 0)"><path d="M142 -12Q113 -12 88.0 3.0Q63 18 48.5 43.0Q34 68 34 97Q34 127 48.5 151.5Q63 176 88.0 191.0Q113 206 142 206Q174 206 198.5 191.0Q223 176 237.5 151.5Q252 127 252 97Q252 68 237.5 43.0Q223 18 198.5 3.0Q174 -12 142 -12ZM142 300Q113 300 88.0 315.0Q63 330 48.5 355.0Q34 380 34 409Q34 439 48.5 463.5Q63 488 88.0 503.0Q113 518 142 518Q174 518 198.5 503.0Q223 488 237.5 463.5Q252 439 252 409Q252 380 237.5 355.0Q223 330 198.5 315.0Q174 300 142 300Z" transform="translate(7922.86 734.86) scale(1 -1)"/></g></svg>
+      <div class="trust-badge"><span class="trust-dot"></span>Live since June 8, 2026</div>
+    </div>
+
+    <div class="hero">
+      <div class="eyebrow orange">AMAZON LAUNCH PLAN — SUMMARY</div>
+      <h1>RealGood Essentials — Magnesium Glycinate 500mg</h1>
+      <p class="sub">Where this listing stands today, and the plan to grow it — for ASIN B0H4HP4MQW.</p>
+      <div class="meta">ASIN B0H4HP4MQW &nbsp;·&nbsp; Prepared September 11, 2026 &nbsp;·&nbsp; For The Record</div>
+    </div>
+
+    <div class="record-line">
+      <div class="stat"><div class="num">#2,547</div><div class="label">Category Rank</div></div>
+      <div class="stat"><div class="num">36.6%</div><div class="label">Conversion Rate</div></div>
+      <div class="stat"><div class="num">$0</div><div class="label">Ad Spend To Date</div></div>
+      <div class="stat"><div class="num">3.9</div><div class="label">Avg. Daily Sessions</div></div>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <!-- DIAGNOSIS -->
+  <section>
+    <div class="statement-card">
+      <div class="prefix">For the record:</div>
+      <div class="claim">This is a traffic problem, not a conversion problem.</div>
+      <div class="support">This listing converts <b style="color:var(--bone)">36.6%</b> of visitors into buyers — more than triple a healthy Amazon average — on just <b style="color:var(--bone)">3.9 sessions a day</b> and zero paid traffic. Over the last 55 days it earned $3,744 in sales at a 71.8% margin, entirely organic. The product works. It just hasn't been shown to enough people yet.</div>
+    </div>
+
+    <div class="card chart-card" style="margin-top:14px;">
+      <h3>Daily sessions &amp; units — last 55 days</h3>
+      <div class="chart-sub">JUL 17 – SEP 9, 2026 · DASHED LINES = PRICE CHANGES</div>
+      <div class="chart-scroll">
+        <div id="chart-holder" style="position:relative;min-width:640px;"></div>
+      </div>
+      <div class="chart-legend">
+        <div class="item"><span class="swatch" style="background:var(--orange)"></span>Units sold</div>
+        <div class="item"><span class="swatch" style="background:var(--blue)"></span>Sessions</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- THE PLAN -->
+  <section>
+    <div class="section-head">
+      <div class="eyebrow">The Plan</div>
+      <h2>Five moves to grow sales</h2>
+    </div>
+    <div class="plan-grid">
+      <div class="plan-card">
+        <div class="plan-top"><h4>Turn on paid search</h4><span class="pill critical">High</span></div>
+        <p>Launch exact-match + auto campaigns on core magnesium glycinate keywords, plus a defense campaign — Amazon Basics ($12.80, Amazon's Choice) currently shows on our own product page.</p>
+      </div>
+      <div class="plan-card">
+        <div class="plan-top"><h4>Lock the price</h4><span class="pill critical">High</span></div>
+        <p>Price moved four times in 55 days ($39.99–$49.99). Hold one tested price for a full cycle so ad results — and Buy Box signals — aren't muddied.</p>
+      </div>
+      <div class="plan-card">
+        <div class="plan-top"><h4>Build review volume</h4><span class="pill warn">Medium</span></div>
+        <p>19 reviews today, mostly Vine. Needs a non-incentivized follow-on plan before the Vine allotment runs out.</p>
+      </div>
+      <div class="plan-card" style="grid-column:1 / -1;">
+        <div class="plan-top"><h4>Win on formula, not price</h4><span class="pill neutral">Positioning</span></div>
+        <p>RealGood sits at the top of the category on price-per-capsule with far fewer reviews than Double Wood, NatureBell, or Doctor's Best (all $17–$28, 40K–80K units/month). Lead with single-ingredient formula, Made-in-USA, no fillers — not a price fight.</p>
+        <div class="chip-row">
+          <span class="chip">magnesium glycinate 500mg</span>
+          <span class="chip">chelated magnesium supplement</span>
+          <span class="chip">magnesium mineral supplement</span>
+          <span class="chip no">sleep / stress relief — restricted</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- KEYWORDS -->
+  <section>
+    <div class="section-head">
+      <div class="eyebrow">Keyword Targets</div>
+      <h2>Top 10 non-branded keywords</h2>
+      <p class="sub">Ranked by priority — Tier A leads the title &amp; Exact campaigns, Tier B backs up bullets, Tier C follows once PPC data exists.</p>
+    </div>
+    <div class="card">
+      <div class="kw-grid">
+        <div class="kw-row"><span class="kw-rank">01</span><span class="kw-term">magnesium glycinate 500mg</span><span class="pill good">Tier A</span></div>
+        <div class="kw-row"><span class="kw-rank">02</span><span class="kw-term">magnesium glycinate capsules</span><span class="pill good">Tier A</span></div>
+        <div class="kw-row"><span class="kw-rank">03</span><span class="kw-term">chelated magnesium supplement</span><span class="pill good">Tier A</span></div>
+        <div class="kw-row"><span class="kw-rank">04</span><span class="kw-term">magnesium glycinate supplement</span><span class="pill good">Tier A</span></div>
+        <div class="kw-row"><span class="kw-rank">05</span><span class="kw-term">magnesium mineral supplement</span><span class="pill warn">Tier B</span></div>
+        <div class="kw-row"><span class="kw-rank">06</span><span class="kw-term">magnesium for muscle &amp; nerve function</span><span class="pill warn">Tier B</span></div>
+        <div class="kw-row"><span class="kw-rank">07</span><span class="kw-term">daily magnesium capsules</span><span class="pill warn">Tier B</span></div>
+        <div class="kw-row"><span class="kw-rank">08</span><span class="kw-term">magnesium complex for women</span><span class="pill warn">Tier B</span></div>
+        <div class="kw-row"><span class="kw-rank">09</span><span class="kw-term">magnesium complex for men</span><span class="pill warn">Tier B</span></div>
+        <div class="kw-row"><span class="kw-rank">10</span><span class="kw-term">magnesium 500mg</span><span class="pill neutral">Tier C</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PPC METRICS -->
+  <section>
+    <div class="section-head">
+      <div class="eyebrow">PPC Targets</div>
+      <h2>Agreed with the client</h2>
+    </div>
+    <div class="card">
+      <div class="ppc-tiles">
+        <div class="ppc-tile"><div class="num">Sub-50%</div><div class="label">ACOS Target</div></div>
+        <div class="ppc-tile"><div class="num">Sub-25%</div><div class="label">TACOS Target</div></div>
+        <div class="ppc-tile"><div class="num">$350</div><div class="label">Weekly Ad Budget</div></div>
+        <div class="ppc-tile"><div class="num">9/11/26</div><div class="label">Launch Date</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TIMELINE -->
+  <section>
+    <div class="section-head">
+      <div class="eyebrow">Timeline</div>
+      <h2>90 days</h2>
+    </div>
+    <div class="timeline">
+      <div class="tl-step">
+        <div class="tl-num">WEEKS 1–2</div>
+        <h4>Launch &amp; fix</h4>
+        <p>Lock price, launch Tier A + Auto + Defense campaigns, ship bullets refresh.</p>
+      </div>
+      <div class="tl-step">
+        <div class="tl-num">WEEKS 3–6</div>
+        <h4>Expand</h4>
+        <p>A+ Brand Story goes live, add Phrase &amp; Tier B campaigns, push review velocity.</p>
+      </div>
+      <div class="tl-step">
+        <div class="tl-num">WEEKS 7–12</div>
+        <h4>Scale</h4>
+        <p>Reassess TACOS, enable Subscribe &amp; Save, test bundle cross-promotion.</p>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="fbar">
+      <div class="fclaim">For the record: a 36.6% conversion rate with zero paid traffic is proof, not luck.</div>
+      <div class="fmeta">FOR THE RECORD · REALGOOD ESSENTIALS · B0H4HP4MQW</div>
+    </div>
+  </footer>
+</div>
+
+<div class="tooltip" id="tooltip"></div>
+
+<script>
+(function(){
+  "use strict";
+
+  // chart
+  var DATA = [{"date":"17-Jul-26","sessions":5,"units":0,"sales":0,"price":null},{"date":"18-Jul-26","sessions":4,"units":1,"sales":49.99,"price":49.99},{"date":"19-Jul-26","sessions":6,"units":0,"sales":0,"price":null},{"date":"20-Jul-26","sessions":3,"units":0,"sales":0,"price":null},{"date":"21-Jul-26","sessions":9,"units":3,"sales":149.97,"price":49.99},{"date":"22-Jul-26","sessions":1,"units":0,"sales":0,"price":null},{"date":"23-Jul-26","sessions":3,"units":0,"sales":0,"price":null},{"date":"24-Jul-26","sessions":3,"units":1,"sales":49.99,"price":49.99},{"date":"25-Jul-26","sessions":5,"units":2,"sales":99.98,"price":49.99},{"date":"26-Jul-26","sessions":8,"units":2,"sales":99.98,"price":49.99},{"date":"27-Jul-26","sessions":7,"units":2,"sales":99.98,"price":49.99},{"date":"28-Jul-26","sessions":5,"units":2,"sales":99.98,"price":49.99},{"date":"29-Jul-26","sessions":1,"units":0,"sales":0,"price":null},{"date":"30-Jul-26","sessions":3,"units":2,"sales":99.98,"price":49.99},{"date":"31-Jul-26","sessions":5,"units":2,"sales":99.98,"price":49.99},{"date":"01-Aug-26","sessions":6,"units":3,"sales":149.97,"price":49.99},{"date":"02-Aug-26","sessions":3,"units":2,"sales":99.98,"price":49.99},{"date":"03-Aug-26","sessions":4,"units":2,"sales":99.98,"price":49.99},{"date":"04-Aug-26","sessions":3,"units":0,"sales":0,"price":null},{"date":"05-Aug-26","sessions":6,"units":1,"sales":49.99,"price":49.99},{"date":"06-Aug-26","sessions":3,"units":1,"sales":49.99,"price":49.99},{"date":"07-Aug-26","sessions":2,"units":1,"sales":49.99,"price":49.99},{"date":"08-Aug-26","sessions":3,"units":1,"sales":49.99,"price":49.99},{"date":"09-Aug-26","sessions":3,"units":1,"sales":49.99,"price":49.99},{"date":"10-Aug-26","sessions":2,"units":1,"sales":49.99,"price":49.99},{"date":"11-Aug-26","sessions":3,"units":0,"sales":0,"price":null},{"date":"12-Aug-26","sessions":4,"units":2,"sales":99.98,"price":49.99},{"date":"13-Aug-26","sessions":2,"units":1,"sales":49.99,"price":49.99},{"date":"14-Aug-26","sessions":5,"units":3,"sales":149.97,"price":49.99},{"date":"15-Aug-26","sessions":4,"units":0,"sales":0,"price":null},{"date":"16-Aug-26","sessions":3,"units":2,"sales":89.98,"price":44.99},{"date":"17-Aug-26","sessions":2,"units":3,"sales":134.97,"price":44.99},{"date":"18-Aug-26","sessions":2,"units":1,"sales":44.99,"price":44.99},{"date":"19-Aug-26","sessions":4,"units":2,"sales":89.98,"price":44.99},{"date":"20-Aug-26","sessions":1,"units":0,"sales":0,"price":null},{"date":"21-Aug-26","sessions":5,"units":1,"sales":44.99,"price":44.99},{"date":"22-Aug-26","sessions":2,"units":0,"sales":0,"price":null},{"date":"23-Aug-26","sessions":7,"units":3,"sales":119.97,"price":39.99},{"date":"24-Aug-26","sessions":7,"units":4,"sales":159.96,"price":39.99},{"date":"25-Aug-26","sessions":4,"units":1,"sales":39.99,"price":39.99},{"date":"26-Aug-26","sessions":1,"units":0,"sales":0,"price":null},{"date":"27-Aug-26","sessions":1,"units":0,"sales":0,"price":null},{"date":"28-Aug-26","sessions":2,"units":1,"sales":39.99,"price":39.99},{"date":"29-Aug-26","sessions":7,"units":1,"sales":39.99,"price":39.99},{"date":"30-Aug-26","sessions":4,"units":4,"sales":199.96,"price":49.99},{"date":"31-Aug-26","sessions":3,"units":3,"sales":144.97,"price":48.32},{"date":"01-Sep-26","sessions":6,"units":1,"sales":49.99,"price":49.99},{"date":"02-Sep-26","sessions":2,"units":1,"sales":49.99,"price":49.99},{"date":"03-Sep-26","sessions":4,"units":2,"sales":99.98,"price":49.99},{"date":"04-Sep-26","sessions":4,"units":5,"sales":244.95,"price":48.99},{"date":"05-Sep-26","sessions":1,"units":0,"sales":0,"price":null},{"date":"06-Sep-26","sessions":4,"units":2,"sales":99.98,"price":49.99},{"date":"07-Sep-26","sessions":6,"units":0,"sales":0,"price":null},{"date":"08-Sep-26","sessions":10,"units":2,"sales":99.98,"price":49.99},{"date":"09-Sep-26","sessions":0,"units":3,"sales":149.97,"price":49.99}];
+
+  var W=1000,H=200,padL=36,padR=12,padT=12,padB=26;
+  var plotW=W-padL-padR, plotH=H-padT-padB;
+  var n=DATA.length;
+  var barSlot=plotW/n;
+  var barW=Math.max(3,barSlot*0.55);
+  var maxSessions=Math.max.apply(null,DATA.map(function(d){return d.sessions;}));
+  var maxUnits=Math.max.apply(null,DATA.map(function(d){return d.units;}));
+  var yMax=Math.ceil(Math.max(maxSessions,maxUnits)/2)*2;
+  function xFor(i){ return padL+barSlot*i+barSlot/2; }
+  function yFor(v){ return padT+plotH-(v/yMax)*plotH; }
+
+  var priceMarks=[]; var lastPrice=null;
+  DATA.forEach(function(d,i){
+    if(d.price!==null){ if(lastPrice!==null && d.price!==lastPrice){ priceMarks.push(i); } lastPrice=d.price; }
+  });
+
+  var svgNS="http://www.w3.org/2000/svg";
+  function el(tag,attrs){ var e=document.createElementNS(svgNS,tag); for(var k in attrs){ e.setAttribute(k,attrs[k]); } return e; }
+  var svg=el("svg",{viewBox:"0 0 "+W+" "+H, width:"100%", height:"auto", role:"img", "aria-label":"Daily sessions and units, 55 days"});
+
+  var gridSteps=3;
+  for(var g=0; g<=gridSteps; g++){
+    var val=Math.round(yMax*g/gridSteps);
+    var y=yFor(val);
+    svg.appendChild(el("line",{x1:padL,x2:W-padR,y1:y,y2:y,stroke:"#2B2F36","stroke-width":1}));
+    var lbl=el("text",{x:padL-6,y:y+3,"text-anchor":"end","font-size":9,"font-family":"IBM Plex Mono, monospace",fill:"#6B7178"});
+    lbl.textContent=val; svg.appendChild(lbl);
+  }
+  priceMarks.forEach(function(i){
+    var x=xFor(i)-barSlot/2;
+    svg.appendChild(el("line",{x1:x,x2:x,y1:padT,y2:padT+plotH,stroke:"#6B7178","stroke-width":1,"stroke-dasharray":"3,3"}));
+  });
+  DATA.forEach(function(d,i){
+    if(d.units<=0) return;
+    var x=xFor(i)-barW/2, y=yFor(d.units), h=(padT+plotH)-y;
+    svg.appendChild(el("rect",{x:x,y:y,width:barW,height:h,rx:2,fill:"#F67A1C","fill-opacity":0.92}));
+  });
+  var pathD="";
+  DATA.forEach(function(d,i){ var x=xFor(i), y=yFor(d.sessions); pathD += (i===0?"M":"L")+x.toFixed(1)+","+y.toFixed(1)+" "; });
+  svg.appendChild(el("path",{d:pathD, fill:"none", stroke:"#1273C8","stroke-width":2}));
+  DATA.forEach(function(d,i){ svg.appendChild(el("circle",{cx:xFor(i), cy:yFor(d.sessions), r:2, fill:"#1273C8"})); });
+  DATA.forEach(function(d,i){
+    if(i%7!==0) return;
+    var lbl=el("text",{x:xFor(i),y:H-6,"text-anchor":"middle","font-size":9,"font-family":"IBM Plex Mono, monospace",fill:"#6B7178"});
+    lbl.textContent=d.date.replace("-26",""); svg.appendChild(lbl);
+  });
+
+  var hoverLine=el("line",{x1:0,x2:0,y1:padT,y2:padT+plotH,stroke:"#F2F4F6","stroke-width":1,opacity:0});
+  svg.appendChild(hoverLine);
+  var overlay=el("rect",{x:padL,y:0,width:plotW,height:H,fill:"transparent"});
+  svg.appendChild(overlay);
+
+  var holder=document.getElementById("chart-holder");
+  holder.style.position="relative";
+  holder.appendChild(svg);
+  var tooltip=document.getElementById("tooltip");
+
+  overlay.addEventListener("mousemove", function(evt){
+    var rect=svg.getBoundingClientRect();
+    var scaleX=W/rect.width;
+    var mx=(evt.clientX-rect.left)*scaleX;
+    var i=Math.round((mx-padL-barSlot/2)/barSlot);
+    if(i<0) i=0; if(i>n-1) i=n-1;
+    var d=DATA[i];
+    hoverLine.setAttribute("x1",xFor(i)); hoverLine.setAttribute("x2",xFor(i)); hoverLine.setAttribute("opacity",1);
+    tooltip.innerHTML =
+      '<div class="t-date">'+d.date+'</div>'+
+      '<div class="t-row"><span>Sessions</span><b>'+d.sessions+'</b></div>'+
+      '<div class="t-row"><span>Units</span><b>'+d.units+'</b></div>'+
+      '<div class="t-row"><span>Sales</span><b>$'+d.sales.toFixed(2)+'</b></div>'+
+      (d.price ? '<div class="t-row"><span>Price</span><b>$'+d.price.toFixed(2)+'</b></div>' : '');
+    tooltip.style.opacity=1;
+    var holderRect=holder.getBoundingClientRect();
+    var localX=evt.clientX-holderRect.left, localY=evt.clientY-holderRect.top;
+    tooltip.style.left=Math.min(localX+14, holderRect.width-160)+"px";
+    tooltip.style.top=Math.max(localY-56,0)+"px";
+  });
+  overlay.addEventListener("mouseleave", function(){ hoverLine.setAttribute("opacity",0); tooltip.style.opacity=0; });
+})();
+</script>
